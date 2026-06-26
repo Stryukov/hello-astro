@@ -1,0 +1,38 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Туристические туры" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body class="bg-[#eeeef0] text-[#0a0a0a] antialiased">
+    <header class="sticky top-0 z-50 w-full px-4 pt-4">
+      <nav class="mx-auto flex max-w-5xl items-center justify-between rounded-full border border-black/10 bg-[#0a0a0a]/95 px-2 py-2 text-white shadow-[0_8px_30px_rgb(0,0,0,0.2)] backdrop-blur">
+        <a href="/" class="pl-3 pr-2 text-base font-semibold tracking-tight">
+          TourGuide <sup class="text-[10px] opacity-50">®</sup>
+        </a>
+        <ul class="hidden md:flex items-center gap-1 text-sm">
+          <li><a href="/" class="px-3 py-1.5 rounded-full transition-colors text-white/60 hover:text-white">Туры</a></li>
+          <li><a href="/" class="px-3 py-1.5 rounded-full transition-colors text-white/60 hover:text-white">Направления</a></li>
+          <li><a href="/" class="px-3 py-1.5 rounded-full transition-colors text-white/60 hover:text-white">О нас</a></li>
+        </ul>
+        <a href="/" class="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#0a0a0a] transition-transform hover:-translate-y-0.5">
+          Забронировать
+        </a>
+      </nav>
+    </header>
+    <slot />
+  </body>
+</html>
